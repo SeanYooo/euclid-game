@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The game Euclid"
+  description: >-
+    Two players start with two positive integers and take turns subtracting a positive multiple of
+    the smaller from the larger, keeping it positive; a player who cannot move loses. This project
+    proves Nivasch's formula for the Sprague-Grundy value of a position, |y/x - x/y| rounded down. It
+    also proves that the player to move wins if and only if the ratio of the larger number to the
+    smaller exceeds the golden ratio, from the same two facts about the formula, and it determines
+    the winner when several games are played side by side. The winner under the original rules, by which a number may reach zero, is treated
+    separately. The results were already known.
+  authors:
+    - "Sean Michael S. Caguiwa"
+  responsible_maintainers:
+    - "Sean Michael S. Caguiwa"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "cs.GT"]
+  msc2020: ["91A46", "11A05"]
+
+sources:
+  - title: "The Sprague-Grundy function of the game Euclid"
+    authors:
+      - "G. Nivasch"
+    id: "https://doi.org/10.1016/j.disc.2006.04.020"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Discrete Math. 306 (2006), 2798-2800. Theorem 1 is grundy_eq_floor. Read in the author's
+      revised version of 7 April 2006. The proof follows the same key step, in integers.
+  - title: "A game based on the Euclidean algorithm and a winning strategy for it"
+    authors:
+      - "A. J. Cole"
+      - "A. J. T. Davie"
+    id: "https://doi.org/10.2307/3612461"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Math. Gazette 53 (1969), 354-357. Introduced the game, with the rules by which a number may
+      reach zero, and proved the golden-ratio criterion for two different numbers. Compare
+      wins_original_iff.
+  - title: "The Sprague-Grundy function of the real game Euclid"
+    authors:
+      - "G. Cairns"
+      - "N. B. Ho"
+      - "T. Lengyel"
+    id: "https://doi.org/10.1016/j.disc.2010.12.011"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Discrete Math. 311 (2011), 457-462. Read as a preprint. Source for the two sets of rules, and
+      for the credit to J. W. Grossman (1997) and P. D. Straffin (1998), who were not consulted.
+  - title: "A Nim-type game and continued fractions"
+    authors:
+      - "T. Lengyel"
+    id: "https://www.fq.math.ca/Scanned/41-4/lengyel.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Fibonacci Quart. 41 (2003), 310-320. Read in part. Theorem A is the criterion wins_iff.
+
+related_formalizations:
+  - id: "https://github.com/vihdzp/combinatorial-games"
+    relationship: "independent"
+    note: >-
+      General theory of impartial games and Sprague-Grundy values in Lean. It was not seen to treat
+      this game. No code was reused. Searches of Mathlib, other Lean libraries, Palomar and GitHub on
+      1 January 2027 found no formalization of the game. Code search is incomplete, so one may exist.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+      tool_setup: "Claude Opus 5.6 in Claude Code, running Lean 4.37.1 with Mathlib from the command line."
+  notes: >-
+    The model proposed the problem from the maintainer's brief, and wrote the Lean proof, the tests
+    and the documentation. The maintainer chose the problem from a shortlist and set the results to
+    be proved.
+
+status:
+  scope: "Complete proofs of the four compared theorems and of wins_original_iff."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+fidelity:
+  divergences: >-
+    Positions are pairs of positive integers in any order, where the sources often assume x <= y.
+    grundy_eq_div restates the formula with natural-number division. The `sorry`s in Challenge.lean
+    are the intended placeholders for the compared theorems.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    No independent human review. Separate instances of the model that wrote the proof checked the
+    sources, the statements, the proof and the documentation.

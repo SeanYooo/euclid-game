@@ -1,0 +1,41 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Lean and the Mathlib cache
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          # Ubuntu 24.04 blocks the unprivileged user namespaces that bwrap needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / --unshare-user true
+      # Checks the theorems against `Challenge.lean` and replays their proofs in several kernels.
+      # This comes first because comparator expects that the project has not been built yet.
+      - name: Compare
+        run: lake comparator --paranoid
+      # Builds the proofs, the axiom check in `Check.lean` and the tests.
+      - name: Build
+        run: lake build --wfail
+      # Plays the games without Lean.
+      - name: Brute force
+        run: python3 tests/brute_force.py

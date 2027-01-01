@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "EuclidGame",
+  "theorem_names": [
+    "EuclidGame.grundy_eq_floor",
+    "EuclidGame.grundy_eq_div",
+    "EuclidGame.wins_iff",
+    "EuclidGame.wins_sum_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

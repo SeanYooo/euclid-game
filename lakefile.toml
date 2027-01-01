@@ -1,0 +1,29 @@
+name = "euclid_game"
+version = "0.1.0"
+# `Challenge` holds the reference statements, whose proofs are `sorry` on purpose, so it is not a
+# default target.
+defaultTargets = ["EuclidGame", "Check", "Tests"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "EuclidGame"
+
+[[lean_lib]]
+name = "Check"
+
+[[lean_lib]]
+name = "Tests"
+srcDir = "tests"
+roots = ["Examples"]
