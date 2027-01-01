@@ -30,11 +30,9 @@ theorem Move.add_lt_add {p q : ℕ+ × ℕ+} (h : Move p q) :
     (q.1 + q.2 : ℕ) < p.1 + p.2 := by
   obtain ⟨k, ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩⟩ := h
   · rw [h₁, ← h₂, PNat.add_coe]
-    have := (k * p.1).pos
-    omega
+    exact Nat.add_lt_add_left (Nat.lt_add_of_pos_right (k * p.1).pos) _
   · rw [h₁, ← h₂, PNat.add_coe]
-    have := (k * p.2).pos
-    omega
+    exact Nat.add_lt_add_right (Nat.lt_add_of_pos_right (k * p.2).pos) _
 
 /-- The Sprague-Grundy value of a position: the least natural number that is not the value of any
 position that can be reached in one move. -/
