@@ -59,7 +59,7 @@ sources:
       - "T. Lengyel"
     id: "https://www.fq.math.ca/Scanned/41-4/lengyel.pdf"
     type: "paper"
-    relationship: "background"
+    relationship: "independently-proves"
     note: >-
       Fibonacci Quart. 41 (2003), 310-320. Read in part. Theorem A is the criterion wins_iff.
 
